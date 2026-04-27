@@ -1,7 +1,6 @@
 import SimpleLightbox from "simplelightbox";
 import "simplelightbox/dist/simple-lightbox.min.css";
 
-// Resim verilerini içeren dizi (Ödevinde verilen diziyi buraya koy)
 const images = [
   {
     preview:
@@ -70,7 +69,6 @@ const images = [
 
 const galleryContainer = document.querySelector('.gallery');
 
-// 1. Galeri öğelerini oluşturma
 const galleryMarkup = images
   .map(({ preview, original, description }) => {
     return `
@@ -86,13 +84,10 @@ const galleryMarkup = images
   })
   .join('');
 
-// 2. DOM'a ekleme
 galleryContainer.innerHTML = galleryMarkup;
 
-// 3. SimpleLightbox Başlatma
-// Videodaki 250ms gecikme ve alttaki açıklama ayarları burada yapılıyor
 const lightbox = new SimpleLightbox('.gallery a', {
-  captionsData: 'alt',      // Açıklamayı img'nin alt etiketinden al
-  captionDelay: 250,        // Videodaki gibi açıldıktan 250ms sonra göster
-  captionPosition: 'bottom' // Açıklamayı görselin altına yerleştir
+  captionsData: 'alt', 
+  captionDelay: 250,
+  captionPosition: 'bottom'
 });
