@@ -1,0 +1,42 @@
+:root {
+  --timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --animation-duration: 250ms;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background-color: #f8f9fa; /* Arka plan rengi */
+  padding: 24px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 sütunlu yapı */
+  gap: 24px; /* Resimler arası boşluk */
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1140px; /* Galerinin çok yayılmaması için sınırlama */
+}
+
+.gallery-link {
+  display: block;
+  text-decoration: none;
+  height: 100%; /* Resimlerin kutuyu doldurması için */
+}
+
+.gallery-image {
+  display: block;
+  width: 100%;
+  height: 240px; /* Videodaki görünüm için sabit yükseklik */
+  object-fit: cover; /* Resmin bozulmadan kutuya sığması için */
+  transition: transform var(--animation-duration) var(--timing-function);
+  border-radius: 4px; /* Hafif yuvarlatılmış köşeler */
+}
+
+/* Videodaki o hafif büyüme efekti */
+.gallery-image:hover {
+  transform: scale(1.03);
+  cursor: zoom-in;
+}
